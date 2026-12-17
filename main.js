@@ -35,7 +35,7 @@ const StorageManager = {
 
 function generateWorldMap() {
   return GAME_CONFIG.FIXED_REGIONS.map(rName => {
-    const count = 7 + Math.floor(Math.random() * 6); // 7..12 tỉnh
+    const count = 5; // Cố định 5 tỉnh/châu
     const provinces = [];
     const usedNames = new Set();
     while (provinces.length < count) {
