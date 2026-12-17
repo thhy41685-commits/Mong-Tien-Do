@@ -66,7 +66,7 @@ function getRealmInfo(state) {
   const r = GAME_CONFIG.REALMS[state.realmIndex] || GAME_CONFIG.REALMS[0];
   const subName = r.sub[state.subRealmIndex] || r.sub[0];
   const display = state.realmIndex === 0 ? "Phàm Nhân" : `${r.name} • ${subName}`;
-  const requiredExp = state.realmIndex === 0 ? 100 : Math.round(115 * r.expMult);
+  const requiredExp = state.requiredExp || 100;
   return { realm: r, subName, display, requiredExp };
 }
 
@@ -468,6 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
       root: creationTemp.root,
       realmIndex: 0, subRealmIndex: 0,
       exp: 0,
+      requiredExp: 100,
       hp: 100 + (origin.hp || 0),
       maxHp: 100 + (origin.hp || 0),
       daoTam: Math.min(100, 90 + (origin.dt || 0)),
@@ -524,8 +525,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-act-cultivate").onclick = () => {
     if (PLAYER_STATE.actionsLeft <= 0 || PLAYER_STATE.activeTravelEventId) return;
     PLAYER_STATE.actionsLeft -= 1;
+    const realm = GAME_CONFIG.REALMS[PLAYER_STATE.realmIndex] || GAME_CONFIG.REALMS[0];
+    const base = 10 + (realm.cultAdd || 0);
     const bonus = 1 + (PLAYER_STATE.talent.cultBonus || 0);
-    const gain = Math.round(28 * PLAYER_STATE.root.mult * bonus);
+    const gain = Math.round(base * PLAYER_STATE.root.mult * bonus);
     PLAYER_STATE.exp += gain;
     addLog(`Bạn tĩnh tọa vận công, Tu Vi tăng thêm +${gain}.`);
     StorageManager.save();
@@ -569,6 +572,7 @@ document.addEventListener("DOMContentLoaded", () => {
         PLAYER_STATE.subRealmIndex = 0;
       }
       const nr = GAME_CONFIG.REALMS[PLAYER_STATE.realmIndex];
+      PLAYER_STATE.requiredExp = Math.round((PLAYER_STATE.requiredExp || 100) * (nr.expMult || 2));
       PLAYER_STATE.lifespan += nr.lifeAdd;
       PLAYER_STATE.maxHp += nr.hpAdd;
       PLAYER_STATE.hp = PLAYER_STATE.maxHp;

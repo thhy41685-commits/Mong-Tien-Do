@@ -31,13 +31,14 @@ const GAME_CONFIG = {
     { name: "Thiên Linh Căn", mult: 5.0, weight: 2, desc: "Thiên địa sủng nhi, ngàn năm khó gặp." }
   ],
 
-  // Công thức Tu Vi: Phàm Nhân = 100, các cảnh giới sau = 115 * B
+  // Hệ số nhân đột phá: Phàm Nhân=1 (gốc 100), Luyện Khí=×2, Trúc Cơ=×2.5, Kim Đan=×3.5, Nguyên Anh=×4.5
+  // Công thức Tu Luyện: (10 + cultAdd) * hệ số Linh Căn * (1 + bonus thiên phú)
   REALMS: [
-    { name: "Phàm Nhân", sub: ["Phàm Nhân"], expMult: null, baseExp: 100, lifeAdd: 0, hpAdd: 0 },
-    { name: "Luyện Khí", sub: ["Tầng 1","Tầng 2","Tầng 3","Tầng 4","Tầng 5","Tầng 6","Tầng 7","Tầng 8","Tầng 9","Tầng 10"], expMult: 1.5, lifeAdd: 4, hpAdd: 18 },
-    { name: "Trúc Cơ", sub: ["Sơ Kỳ","Trung Kỳ","Hậu Kỳ","Đỉnh Phong"], expMult: 2.5, lifeAdd: 15, hpAdd: 45 },
-    { name: "Kim Đan", sub: ["Sơ Kỳ","Trung Kỳ","Hậu Kỳ","Đỉnh Phong"], expMult: 3.5, lifeAdd: 25, hpAdd: 90 },
-    { name: "Nguyên Anh", sub: ["Sơ Kỳ","Trung Kỳ","Hậu Kỳ","Đỉnh Phong"], expMult: 4.5, lifeAdd: 50, hpAdd: 160 }
+    { name: "Phàm Nhân", sub: ["Phàm Nhân"], expMult: 1, cultAdd: 0, lifeAdd: 0, hpAdd: 0 },
+    { name: "Luyện Khí", sub: ["Tầng 1","Tầng 2","Tầng 3","Tầng 4","Tầng 5","Tầng 6","Tầng 7","Tầng 8","Tầng 9","Tầng 10"], expMult: 2, cultAdd: 25, lifeAdd: 4, hpAdd: 18 },
+    { name: "Trúc Cơ", sub: ["Sơ Kỳ","Trung Kỳ","Hậu Kỳ","Đỉnh Phong"], expMult: 2.5, cultAdd: 150, lifeAdd: 15, hpAdd: 45 },
+    { name: "Kim Đan", sub: ["Sơ Kỳ","Trung Kỳ","Hậu Kỳ","Đỉnh Phong"], expMult: 3.5, cultAdd: 800, lifeAdd: 25, hpAdd: 90 },
+    { name: "Nguyên Anh", sub: ["Sơ Kỳ","Trung Kỳ","Hậu Kỳ","Đỉnh Phong"], expMult: 4.5, cultAdd: 4000, lifeAdd: 50, hpAdd: 160 }
   ],
 
   ITEMS: {
