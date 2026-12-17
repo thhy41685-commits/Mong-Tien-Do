@@ -593,6 +593,7 @@ document.addEventListener("DOMContentLoaded", () => {
     PLAYER_STATE.age += 1;
     PLAYER_STATE.actionsLeft = 3;
     PLAYER_STATE.tavernLeft = 3;
+    if (typeof SectSystem !== "undefined") SectSystem.onNewYear(PLAYER_STATE);
     addLog(`Xuân qua thu lại, bạn đã ${PLAYER_STATE.age} tuổi.`);
     StorageManager.save();
     renderAll();
@@ -651,6 +652,9 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMapModal();
     document.getElementById("modal-map").classList.add("open");
   };
+  const btnOpenSect = document.getElementById("btn-open-sect");
+  if (btnOpenSect) btnOpenSect.onclick = () => SectSystem.openModal();
+
   document.getElementById("btn-open-settings").onclick = () => document.getElementById("modal-settings").classList.add("open");
   document.getElementById("btn-toggle-snow").onclick = () => { snowEnabled = !snowEnabled; };
   document.getElementById("btn-reset-save").onclick = () => {
