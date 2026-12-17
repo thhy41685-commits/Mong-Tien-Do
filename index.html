@@ -270,6 +270,16 @@
           <button class="btn btn-sm" onclick="closeModal('modal-settings')">Đóng</button>
         </div>
         <div class="mt-12" style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Mục Mã Quà Tặng -->
+          <div style="border-top: 1px dashed var(--border-ink); border-bottom: 1px dashed var(--border-ink); padding: 10px 0;">
+            <label class="muted" for="input-giftcode" style="display:block; margin-bottom:6px; font-weight:700;">🎁 Mã Quà Tặng</label>
+            <div class="row">
+              <input id="input-giftcode" class="input-ink" type="text" placeholder="Nhập mã..." style="padding:8px 10px; font-size:13px;" />
+              <button id="btn-redeem-code" class="btn btn-jade btn-sm" style="white-space:nowrap;">Nhận</button>
+            </div>
+            <div id="giftcode-msg" class="muted mt-6" style="font-size:12px;"></div>
+          </div>
+
           <button id="btn-toggle-snow" class="btn">Tắt / Bật Tuyết Rơi</button>
           <button id="btn-reset-save" class="btn" style="color:var(--accent-red); border-color:var(--accent-red);">Xóa Bản Lưu & Chơi Lại</button>
         </div>

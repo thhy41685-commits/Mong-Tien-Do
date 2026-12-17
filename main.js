@@ -656,4 +656,39 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("btn-continue-journey").style.display = "none";
     showScreen("scene-title");
   };
+
+  // --- MÃ QUÀ TẶNG (GIFTCODE) ---
+  const btnRedeem = document.getElementById("btn-redeem-code");
+  if (btnRedeem) {
+    btnRedeem.onclick = () => {
+      if (!PLAYER_STATE) return;
+      const input = document.getElementById("input-giftcode");
+      const msg = document.getElementById("giftcode-msg");
+      const code = (input.value || "").trim();
+
+      if (!PLAYER_STATE.flags) PLAYER_STATE.flags = {};
+
+      if (code === "devadmin001@") {
+        if (PLAYER_STATE.flags.used_devadmin001) {
+          msg.style.color = "var(--accent-red)";
+          msg.textContent = "Mã này đã được sử dụng trong kiếp này rồi!";
+          return;
+        }
+        PLAYER_STATE.spiritStones = (PLAYER_STATE.spiritStones || 0) + 99999999;
+        PLAYER_STATE.flags.used_devadmin001 = true;
+        input.value = "";
+        msg.style.color = "var(--accent-jade)";
+        msg.textContent = "🎉 Đổi mã thành công! +99,999,999 Linh Thạch.";
+        addLog("Nhập mã [devadmin001@] thành công, nhận được 99,999,999 Linh Thạch.");
+        StorageManager.save();
+        renderAll();
+      } else if (!code) {
+        msg.style.color = "var(--accent-red)";
+        msg.textContent = "Vui lòng nhập mã trước khi bấm Nhận.";
+      } else {
+        msg.style.color = "var(--accent-red)";
+        msg.textContent = "Mã không hợp lệ hoặc không tồn tại.";
+      }
+    };
+  }
 });
