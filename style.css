@@ -71,7 +71,7 @@ html, body {
 }
 .screen.active { display: flex; }
 
-/* Scene 1: Title — Đã sửa lỗi chữ dọc tràn màn hình điện thoại */
+/* Scene 1: Title — 5 dòng ngang căn giữa: Mộng • Tiên • Đồ */
 #scene-title {
   justify-content: center;
   align-items: center;
@@ -84,14 +84,14 @@ html, body {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  font-size: clamp(32px, 8vw, 44px);
+  font-size: clamp(42px, 11vw, 56px);
   font-weight: 700;
   letter-spacing: 3px;
   line-height: 1.15;
   text-align: center;
   color: var(--ink-main);
   text-shadow: 0 4px 14px rgba(35,32,28,0.12);
-  margin-bottom: 28px;
+  margin-bottom: 36px;
   user-select: none;
 }
 .title-dot {
@@ -99,7 +99,6 @@ html, body {
   line-height: 1;
   opacity: 0.7;
 }
-
 
 .btn {
   appearance: none;
@@ -129,6 +128,17 @@ html, body {
 }
 .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
 .btn-block { width: 100%; }
+
+/* Nút Bản Đồ và Cài Đặt vuông bằng nhau */
+#btn-open-map, #btn-open-settings {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
 
 .title-actions {
   display: flex;
