@@ -71,7 +71,7 @@ html, body {
 }
 .screen.active { display: flex; }
 
-/* Scene 1: Title — Đã sửa lỗi chữ dọc tràn màn hình điện thoại */
+/* Scene 1: Title — Đã sửa chữ dọc không còn cắt chữ M trên điện thoại */
 #scene-title {
   justify-content: center;
   align-items: center;
@@ -82,13 +82,13 @@ html, body {
 .vertical-title {
   writing-mode: vertical-rl;
   text-orientation: upright;
-  font-size: clamp(28px, 6.2vh, 42px);
+  font-size: clamp(24px, 4.8vh, 38px);
   font-weight: 700;
-  letter-spacing: clamp(4px, 1vh, 10px);
-  line-height: 1.1;
+  letter-spacing: clamp(2px, 0.5vh, 6px);
+  line-height: 1.05;
   color: var(--ink-main);
   text-shadow: 0 4px 14px rgba(35,32,28,0.12);
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   user-select: none;
 }
 
@@ -120,6 +120,17 @@ html, body {
 }
 .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
 .btn-block { width: 100%; }
+
+/* Nút Bản Đồ và Cài Đặt vuông bằng nhau */
+#btn-open-map, #btn-open-settings {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
 
 .title-actions {
   display: flex;
