@@ -33,7 +33,13 @@ const SECT_MISSION_TEMPLATES = [
 ];
 
 const SECT_SHOP_SAMPLE = [
-  { id: "tu_khi_dan", name: "Tụ Khí Đan", icon: '<img src="images/danduoc_01.png" class="item-img" alt="Đan Dược" />', cost: 40, desc: "Đổi 1 Tụ Khí Đan (+100 Tu Vi khi dùng)." }
+  {
+    id: "tukhidan_001",
+    get name() { return (typeof getItemById === "function" && getItemById("tukhidan_001")?.name) || "Tụ Khí Đan"; },
+    get icon() { return (typeof getItemById === "function" && getItemById("tukhidan_001")?.icon) || "💊"; },
+    cost: 40,
+    desc: "Đổi 1 Tụ Khí Đan (+100 Tu Vi khi dùng)."
+  }
 ];
 
 let currentSectSubTab = "overview";

@@ -41,19 +41,10 @@ const GAME_CONFIG = {
     { name: "Nguyên Anh", sub: ["Sơ Kỳ","Trung Kỳ","Hậu Kỳ","Đỉnh Phong"], expMult: 4.5, cultAdd: 4000, lifeAdd: 50, hpAdd: 160 }
   ],
 
-  ITEMS: {
-    tu_khi_dan: {
-      id: "tu_khi_dan",
-      name: "Tụ Khí Đan",
-      icon: "💊",
-      price: 10,
-      desc: "Đan dược sơ cấp giúp ngưng tụ linh khí, sử dụng tăng thẳng +100 Tu Vi (bảo lưu phần dư).",
-      effect: { exp: 100 }
-    }
-  },
+  ITEMS: ITEM_DB,
 
   PHUONG_THI_FLOORS: [
-    { floor: 1, title: "Tầng 1 · Phàm Dược", items: ["tu_khi_dan"] },
+    { floor: 1, title: "Tầng 1 · Phàm Dược", items: ["tukhidan_001"] },
     { floor: 2, title: "Tầng 2 · Linh Bảo", items: [] },
     { floor: 3, title: "Tầng 3 · Cổ Tịch", items: [] },
     { floor: 4, title: "Tầng 4 · Trân Các", items: [] }

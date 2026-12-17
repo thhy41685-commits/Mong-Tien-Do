@@ -428,3 +428,17 @@ html, body {
   border: 1px solid var(--border-ink); background: #faf5ea; cursor: pointer;
 }
 .region-chip.active { background: var(--ink-main); color: #f6f0e4; }
+
+/* Icon ảnh vật phẩm */
+.item-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: middle;
+  display: inline-block;
+  border-radius: 4px;
+}
+.inv-slot .item-img {
+  width: 34px;
+  height: 34px;
+}

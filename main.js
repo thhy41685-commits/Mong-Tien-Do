@@ -92,7 +92,7 @@ function openItemModal(slotIdx) {
   const item = GAME_CONFIG.ITEMS[entry.id];
   if (!item) return;
   selectedInvSlot = slotIdx;
-  document.getElementById("modal-item-title").textContent = `${item.icon} ${item.name} (x${entry.qty})`;
+  document.getElementById("modal-item-title").innerHTML = `${item.icon} ${item.name} (x${entry.qty})`;
   document.getElementById("modal-item-desc").textContent = item.desc;
   document.getElementById("modal-item").classList.add("open");
 }
