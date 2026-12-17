@@ -71,7 +71,7 @@ html, body {
 }
 .screen.active { display: flex; }
 
-/* Scene 1: Title — Đã sửa chữ dọc không còn cắt chữ M trên điện thoại */
+/* Scene 1: Title — Đã sửa lỗi chữ dọc tràn màn hình điện thoại */
 #scene-title {
   justify-content: center;
   align-items: center;
@@ -80,17 +80,26 @@ html, body {
   background: radial-gradient(circle at 50% 25%, rgba(255,252,244,0.85), rgba(224,216,198,0.65) 60%, rgba(180,174,162,0.5) 100%);
 }
 .vertical-title {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  font-size: clamp(24px, 4.8vh, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(32px, 8vw, 44px);
   font-weight: 700;
-  letter-spacing: clamp(2px, 0.5vh, 6px);
-  line-height: 1.05;
+  letter-spacing: 3px;
+  line-height: 1.15;
+  text-align: center;
   color: var(--ink-main);
   text-shadow: 0 4px 14px rgba(35,32,28,0.12);
-  margin-bottom: 18px;
+  margin-bottom: 28px;
   user-select: none;
 }
+.title-dot {
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
 
 .btn {
   appearance: none;
@@ -120,17 +129,6 @@ html, body {
 }
 .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
 .btn-block { width: 100%; }
-
-/* Nút Bản Đồ và Cài Đặt vuông bằng nhau */
-#btn-open-map, #btn-open-settings {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-}
 
 .title-actions {
   display: flex;
