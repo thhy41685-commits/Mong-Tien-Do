@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mộng Tiên Đồ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Background Ink Mountains -->
+    <div class="ink-bg">
+      <svg class="ink-mountain" viewBox="0 0 800 320" preserveAspectRatio="none">
+        <path d="M0,260 Q140,120 260,210 T520,160 T800,230 L800,320 L0,320 Z" fill="#4f4a43" opacity="0.45"/>
+        <path d="M0,290 Q180,180 350,250 T680,190 L800,260 L800,320 L0,320 Z" fill="#2e2a25" opacity="0.55"/>
+      </svg>
+    </div>
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- CẢNH 1: TIÊU ĐỀ -->
+    <section id="scene-title" class="screen active">
+      <div class="vertical-title">
+        <div>Mộng</div>
+        <div class="title-dot">•</div>
+        <div>Tiên</div>
+        <div class="title-dot">•</div>
+        <div>Đồ</div>
+      </div>
+      <div class="title-actions">
+        <button id="btn-new-journey" class="btn btn-primary btn-block">Hành Trình Tiên Lộ</button>
+        <button id="btn-continue-journey" class="btn btn-block" style="display:none;">Tiếp Tục Kiếp Trước</button>
+      </div>
+    </section>
+
+    <!-- CẢNH 2: ĐỊNH DANH -->
+    <section id="scene-name" class="screen">
+      <div class="creation-wrap" style="justify-content:center;">
+        <div class="card">
+          <h2 class="card-title">Định Danh Nhập Thế</h2>
+          <div class="muted">Đặt đạo hiệu và chọn giới tính cho kiếp tu hành này.</div>
+          <div class="mt-12">
+            <label class="muted" for="input-name">Đạo Hiệu</label>
+            <div class="row mt-6">
+              <input id="input-name" class="input-ink" type="text" maxlength="16" placeholder="Ví dụ: Hàn Lập" value="Hàn Lập" />
+              <button id="btn-random-name" class="btn btn-sm" title="Gợi ý tên">🎲</button>
+            </div>
+          </div>
+          <div class="mt-12">
+            <div class="muted">Giới Tính</div>
+            <div class="grid-2 mt-6">
+              <button id="btn-gender-nam" class="btn selected" style="border-color:var(--accent-red); background:var(--accent-red-soft);">Nam</button>
+              <button id="btn-gender-nu" class="btn">Nữ</button>
+            </div>
+          </div>
+          <button id="btn-to-scene-3" class="btn btn-primary btn-block mt-12">Tiếp Tục</button>
+          <button id="btn-back-title" class="btn btn-block mt-8">Quay Lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 3: LẬP MỆNH -->
+    <section id="scene-destiny" class="screen">
+      <div class="creation-wrap">
+        <div class="card">
+          <h3 class="card-title">I. Xuất Thân</h3>
+          <div id="origin-list" class="option-list"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">II. Thiên Phú</h3>
+          <div id="talent-list" class="option-list"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">
+            <span>III. Linh Căn</span>
+            <span id="reroll-badge" class="badge badge-gold">Còn 5 lần</span>
+          </h3>
+          <div id="root-display" class="option-item selected">
+            <div class="opt-name" id="root-name">Tạp Linh Căn (×0.5)</div>
+            <div class="opt-desc" id="root-desc">Tư chất phổ thông, tu luyện chậm nhưng tâm chí vững.</div>
+          </div>
+          <button id="btn-reroll-root" class="btn btn-sm btn-block mt-8">Nghịch Thiên Cải Mệnh</button>
+        </div>
+        <button id="btn-start-cultivation" class="btn btn-primary btn-block">Bước Vào Tiên Đồ</button>
+      </div>
+    </section>
+
+    <!-- CẢNH 4: MÀN HÌNH CHÍNH -->
+    <section id="scene-main" class="screen">
+      <header class="top-header">
+        <div class="row-between">
+          <div>
+            <div class="row" style="gap:6px;">
+              <span id="hud-name" class="char-name">Hàn Lập</span>
+              <span id="hud-gender" class="badge">Nam</span>
+              <span id="hud-realm" class="badge badge-red">Phàm Nhân</span>
+            </div>
+            <div id="hud-sub" class="char-sub">Tạp Linh Căn (×0.5) · Sét Đánh Từ Nhỏ</div>
+          </div>
+          <div class="row" style="gap:5px;">
+            <button id="btn-open-map" class="btn btn-sm">🗺️ Bản Đồ</button>
+            <button id="btn-open-sect" class="btn btn-sm">🏯 Tông Môn</button>
+            <button id="btn-open-settings" class="btn btn-sm" title="Cài Đặt">⚙️</button>
+          </div>
+        </div>
+
+        <div class="location-bar">
+          <span id="hud-location">📍 Tây Châu · Thanh Hà Tỉnh</span>
+          <span>
+            <span id="hud-year-age">Năm 1 · 16/80t</span>
+            <span style="margin-left:6px; font-weight:700; color:#2b6f8a;">💎 <span id="hud-stones">10</span></span>
+          </span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label"><span>Khí Huyết</span><span id="hud-hp-text" class="stat-val">120/120</span></div>
+            <div class="bar-bg"><div id="bar-hp" class="bar-fill bar-hp" style="width:100%;"></div></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label"><span>Đạo Tâm</span><span id="hud-dt-text" class="stat-val">100/100</span></div>
+            <div class="bar-bg"><div id="bar-dt" class="bar-fill bar-dt" style="width:100%;"></div></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label"><span>Tu Vi</span><span id="hud-exp-text" class="stat-val">0%</span></div>
+            <div class="bar-bg"><div id="bar-exp" class="bar-fill bar-exp" style="width:0%;"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="turn-strip">
+        <div>
+          ⏳ Lượt năm nay: <span id="hud-dots" class="dots">●●●</span> <strong id="hud-turns">(3/3)</strong>
+        </div>
+        <button id="btn-next-year" class="btn btn-sm" disabled>Hết lượt mới sang năm</button>
+      </div>
+
+      <main class="main-content">
+        <!-- TAB 1: DU NGOẠN -->
+        <div id="panel-travel" class="tab-panel active">
+          <div class="card">
+            <div class="row-between">
+              <h3 class="card-title" style="margin:0;">Du Ngoạn Giang Hồ</h3>
+              <span class="badge">1 Lượt</span>
+            </div>
+            <div id="travel-location-desc" class="muted mt-6"></div>
+            <button id="btn-start-travel" class="btn btn-primary btn-block mt-12">🧭 Khởi Hành Du Ngoạn</button>
+            <div id="active-event-container"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">📜 Kiến Văn Gần Đây</h3>
+            <div id="recent-log-list" class="log-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BẢN THÂN -->
+        <div id="panel-self" class="tab-panel">
+          <div class="card">
+            <div class="row-between">
+              <h3 class="card-title" style="margin:0;">Tu Hành & Cảnh Giới</h3>
+              <span id="self-realm-badge" class="badge badge-red">Phàm Nhân</span>
+            </div>
+            <div id="self-exp-detail" class="muted mt-6">0 / 100</div>
+            <div class="bar-bg mt-6" style="height:8px;"><div id="self-bar-exp" class="bar-fill bar-exp" style="width:0%;"></div></div>
+            <button id="btn-breakthrough" class="btn btn-jade btn-block mt-12" disabled>✨ Đột Phá Cảnh Giới (Miễn phí lượt)</button>
+
+            <div class="grid-3 mt-12">
+              <button id="btn-act-cultivate" class="btn btn-sm">🧘 Tu Luyện</button>
+              <button id="btn-act-mind" class="btn btn-sm">🍵 Tu Tâm</button>
+              <button id="btn-act-heal" class="btn btn-sm">🌿 Dưỡng Thương</button>
+            </div>
+            <div class="muted mt-6" style="text-align:center;">Mỗi hoạt động trên tốn 1 lượt năm nay.</div>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <h3 class="card-title" style="margin:0;">🎒 Hành Trang (30 Ô)</h3>
+              <span id="inv-count" class="badge">0/30</span>
+            </div>
+            <div id="inv-grid" class="inv-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: KÝ SỰ -->
+        <div id="panel-chronicle" class="tab-panel">
+          <div class="card">
+            <h3 class="card-title">👥 Mối Quan Hệ</h3>
+            <div id="npc-list" class="option-list"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">📖 Toàn Bộ Ký Sự</h3>
+            <div id="full-log-list" class="log-list" style="max-height:360px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: BÍ CẢNH -->
+        <div id="panel-secret" class="tab-panel">
+          <div class="card">
+            <h3 class="card-title">⛩️ Bí Cảnh Đã Mở Khóa</h3>
+            <div class="muted">Chỉ xuất hiện khi tìm được manh mối qua Du Ngoạn hoặc nghe ngóng tại Quán Rượu.</div>
+            <div id="secret-list" class="option-list mt-12"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: THỊ TRẤN -->
+        <div id="panel-town" class="tab-panel">
+          <div class="subtabs">
+            <button id="subtab-tavern" class="subtab-btn active">🍶 Quán Rượu</button>
+            <button id="subtab-market" class="subtab-btn">🏮 Phường Thị</button>
+          </div>
+
+          <div id="town-tavern-panel" class="card">
+            <div class="row-between">
+              <h3 class="card-title" style="margin:0;">Quán Rượu Giang Hồ</h3>
+              <span id="tavern-left-badge" class="badge badge-gold">Còn 3/3 lần</span>
+            </div>
+            <div class="muted mt-6">Nghe ngóng tin đồn từ thực khách để tìm manh mối Bí Cảnh (tối đa 3 lần/năm, không tốn lượt năm).</div>
+            <button id="btn-listen-rumor" class="btn btn-primary btn-block mt-12">👂 Nghe Ngóng Tin Đồn</button>
+            <div id="rumor-result" class="muted mt-8"></div>
+          </div>
+
+          <div id="town-market-panel" class="card" style="display:none;">
+            <h3 class="card-title">🏮 Phường Thị (4 Tầng)</h3>
+            <div class="muted">Mua vật phẩm bằng Linh Thạch — đồ mua sẽ vào Hành Trang 30 ô.</div>
+            <div id="market-floors"></div>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="travel"><span class="ico">🧭</span><span>Du Ngoạn</span></button>
+        <button class="nav-btn" data-tab="self"><span class="ico">🧘</span><span>Bản Thân</span></button>
+        <button class="nav-btn" data-tab="chronicle"><span class="ico">📜</span><span>Ký Sự</span></button>
+        <button class="nav-btn" data-tab="secret"><span class="ico">⛩️</span><span>Bí Cảnh</span></button>
+        <button class="nav-btn" data-tab="town"><span class="ico">🏮</span><span>Thị Trấn</span></button>
+      </nav>
+    </section>
+
+    <!-- MODAL: BẢN ĐỒ -->
+    <div id="modal-map" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="row-between">
+          <h3 class="card-title" style="margin:0;">🗺️ Bản Đồ 5 Châu</h3>
+          <button class="btn btn-sm" onclick="closeModal('modal-map')">Đóng</button>
+        </div>
+        <div class="muted mt-6">Liên tỉnh (cùng châu): <strong>250 💎</strong> · Xuyên châu (khác châu): <strong>750 💎</strong></div>
+        <div id="map-region-tabs" class="region-tabs mt-8"></div>
+        <div id="map-province-list"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: VẬT PHẨM -->
+    <div id="modal-item" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="row-between">
+          <h3 id="modal-item-title" class="card-title" style="margin:0;">Vật phẩm</h3>
+          <button class="btn btn-sm" onclick="closeModal('modal-item')">Đóng</button>
+        </div>
+        <div id="modal-item-desc" class="muted mt-8"></div>
+        <div class="grid-2 mt-12">
+          <button id="btn-item-use" class="btn btn-jade">Sử Dụng</button>
+          <button id="btn-item-discard" class="btn">Vứt Bỏ (1)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: TÔNG MÔN -->
+    <div id="modal-sect" class="modal-backdrop">
+      <div class="modal-card" style="max-height:85vh; overflow-y:auto;">
+        <div class="row-between">
+          <h3 class="card-title" style="margin:0;">🏯 Tông Môn</h3>
+          <button class="btn btn-sm" onclick="closeModal('modal-sect')">Đóng</button>
+        </div>
+        <div id="sect-tabs" class="region-tabs mt-8" style="flex-wrap:wrap; gap:6px;"></div>
+        <div id="sect-body" class="mt-8"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: CÀI ĐẶT -->
+    <div id="modal-settings" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="row-between">
+          <h3 class="card-title" style="margin:0;">⚙️ Cài Đặt</h3>
+          <button class="btn btn-sm" onclick="closeModal('modal-settings')">Đóng</button>
+        </div>
+        <div class="mt-12" style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Mục Mã Quà Tặng -->
+          <div style="border-top: 1px dashed var(--border-ink); border-bottom: 1px dashed var(--border-ink); padding: 10px 0;">
+            <label class="muted" for="input-giftcode" style="display:block; margin-bottom:6px; font-weight:700;">🎁 Mã Quà Tặng</label>
+            <div class="row">
+              <input id="input-giftcode" class="input-ink" type="text" placeholder="Nhập mã..." style="padding:8px 10px; font-size:13px;" />
+              <button id="btn-redeem-code" class="btn btn-jade btn-sm" style="white-space:nowrap;">Nhận</button>
+            </div>
+            <div id="giftcode-msg" class="muted mt-6" style="font-size:12px;"></div>
+          </div>
+
+          <button id="btn-toggle-snow" class="btn">Tắt / Bật Tuyết Rơi</button>
+          <button id="btn-reset-save" class="btn" style="color:var(--accent-red); border-color:var(--accent-red);">Xóa Bản Lưu & Chơi Lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tách các tệp JS riêng để dễ tìm & sửa -->
+  <script src="items.js"></script>
+  <script src="data.js"></script>
+  <script src="events.js"></script>
+  <script src="sect.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
